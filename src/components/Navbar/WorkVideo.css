@@ -1,0 +1,33 @@
+.work-video {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.work-video h2 {
+  margin-bottom: 30px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.work-card {
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.work-card img,
+.work-card video {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.work-card:hover img,
+.work-card:hover video {
+  transform: scale(1.08);
+}

@@ -1,26 +1,33 @@
-import React from 'react'
-import Navbar from './components/Navbar/Navbar'
-import Services from './components/Navbar/Services'
-import Projects from './components/Navbar/Projects'
-import Contact from './components/Navbar/Contact'
-import Footer from './components/Navbar/Footer'
-import About from './components/Navbar/About'
-import Hero from './components/Navbar/hero'
-
-
+import React from "react";
+import Navbar from "./components/Navbar/Navbar";
+import Hero from "./components/Navbar/Hero";
+import Services from "./components/Navbar/Services";
+import Projects from "./components/Navbar/Projects";
+import WorkVideo from "./components/Navbar/WorkVideo";
+import Contact from "./components/Navbar/Contact";
+import About from "./components/Navbar/About";
+import Footer from "./components/Navbar/Footer";
 
 const App = () => {
   return (
     <div>
-      <Navbar/>
-      <Hero/>
-      <Services/>
-      <Projects/>
-      <Contact />
-      <Footer/>
-      <About />
-      </div>
-  )
-}
+      <Navbar />
+      <Hero />
 
-export default App
+      <Services />
+
+      <Projects />
+
+      {/* Work in progress videos + images */}
+      <WorkVideo />
+
+      <Contact />
+
+      <About />
+
+      <Footer />
+    </div>
+  );
+};
+
+export default App;

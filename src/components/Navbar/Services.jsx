@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "./Services.css";
 import { FaHome, FaBed, FaCouch, FaBuilding } from "react-icons/fa";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 // HOME
 import home1 from "../../assets/home1.jpg";
@@ -48,19 +50,15 @@ import commercial10 from "../../assets/commercial10.jpg";
 import commercial11 from "../../assets/commercial11.jpg";
 import commercial12 from "../../assets/commercial12.jpg";
 
-
 const servicesData = {
   home: {
     title: "Home Interior",
-    images: [
-      home1, home2, home3, home4, home5, home6,
-      home7, home8, home9, home10, home11, home12,
-      home13, home14
-    ],
+    images: [home1, home2, home3, home4, home5, home6, home7,home8, 
+      home9, home10, home11, home12, home13, home14],
   },
   bedroom: {
     title: "Bedroom Design",
-    images: [bedroom1, bedroom2, bedroom3, bedroom4, bedroom5, bedroom6],
+    images: [bedroom1, bedroom2, bedroom2, bedroom3, bedroom4,  bedroom5, bedroom6],
   },
   living: {
     title: "Living Room",
@@ -68,16 +66,20 @@ const servicesData = {
   },
   commercial: {
     title: "Commercial Interior",
-    images: [
-      commercial1, commercial2, commercial3, commercial4,
-      commercial5, commercial6, commercial7, commercial8,
-      commercial9, commercial10, commercial11, commercial12
-    ],
+    images: [commercial1, commercial2, commercial3, commercial4, commercial5, commercial6, commercial7,
+      commercial8, commercial9, commercial10, commercial11, commercial12],
   },
 };
 
 const Services = () => {
   const [activeService, setActiveService] = useState("home");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const openLightbox = (index) => {
+    setCurrentIndex(index);
+    setLightboxOpen(true);
+  };
 
   return (
     <section className="services" id="services">
@@ -85,47 +87,44 @@ const Services = () => {
 
       {/* SERVICE ICONS */}
       <div className="services-grid">
-        <div
-          className={`service-card ${activeService === "home" ? "active" : ""}`}
-          onClick={() => setActiveService("home")}
-        >
-          <FaHome />
-          <h3>Home Interior</h3>
-        </div>
-
-        <div
-          className={`service-card ${activeService === "bedroom" ? "active" : ""}`}
-          onClick={() => setActiveService("bedroom")}
-        >
-          <FaBed />
-          <h3>Bedroom Design</h3>
-        </div>
-
-        <div
-          className={`service-card ${activeService === "living" ? "active" : ""}`}
-          onClick={() => setActiveService("living")}
-        >
-          <FaCouch />
-          <h3>Living Room</h3>
-        </div>
-
-        <div
-          className={`service-card ${activeService === "commercial" ? "active" : ""}`}
-          onClick={() => setActiveService("commercial")}
-        >
-          <FaBuilding />
-          <h3>Commercial</h3>
-        </div>
+        {Object.keys(servicesData).map((key) => (
+          <div
+            key={key}
+            className={`service-card ${activeService === key ? "active" : ""}`}
+            onClick={() => setActiveService(key)}
+          >
+            {key === "home" && <FaHome />}
+            {key === "bedroom" && <FaBed />}
+            {key === "living" && <FaCouch />}
+            {key === "commercial" && <FaBuilding />}
+            <h3>{servicesData[key].title}</h3>
+          </div>
+        ))}
       </div>
 
       {/* IMAGE GALLERY */}
       <div className="service-gallery">
         {servicesData[activeService].images.map((img, index) => (
-          <div className="service-img" key={index}>
+          <div
+            className="service-img"
+            key={index}
+            onClick={() => openLightbox(index)}
+          >
             <img src={img} alt="Service Work" />
           </div>
         ))}
       </div>
+
+      {/* LIGHTBOX */}
+      {lightboxOpen && (
+        <Lightbox
+          open={lightboxOpen}
+          close={() => setLightboxOpen(false)}
+          slides={servicesData[activeService].images.map((img) => ({ src: img }))}
+          index={currentIndex}
+          controller={{ closeOnBackdropClick: true }}
+        />
+      )}
     </section>
   );
 };
