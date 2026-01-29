@@ -44,3 +44,18 @@
   padding: 12px 26px;
   text-decoration: none;
 }
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 26px;
+    text-align: center;
+  }
+
+  .hero p {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .hero button {
+    width: 100%;
+  }
+}

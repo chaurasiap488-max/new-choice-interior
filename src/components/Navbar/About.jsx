@@ -25,6 +25,12 @@ const About = () => {
             <li>✔ On-time Project Delivery</li>
             <li>✔ Affordable Pricing</li>
           </ul>
+          <h3>Business Registration</h3>
+          <ul>
+          <li><strong>GSTIN Number:</strong> 09AFTPC9884J1ZH</li>
+          <li><strong>UDYAM Registration:</strong> UDYAM-UP-29-0069667</li>
+          </ul>
+
         </div>
 
         <div className="about-image">

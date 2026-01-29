@@ -31,3 +31,13 @@
 .work-card:hover video {
   transform: scale(1.08);
 }
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.work-card {
+  cursor: pointer;
+  min-height: 160px;
+}

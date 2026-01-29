@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Navbar/Hero";
+import Hero from "./components/Navbar/hero";
 import Services from "./components/Navbar/Services";
 import Projects from "./components/Navbar/Projects";
 import WorkVideo from "./components/Navbar/WorkVideo";

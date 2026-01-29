@@ -117,3 +117,11 @@
     height: 200px;
   }
 }
+.services-grid,
+.service-gallery,
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+

@@ -28,6 +28,13 @@ const Footer = () => {
           <p>📞 +91 9811835066</p>
           <p>✉️ ncimitesh@gmail.com</p>
         </div>
+        <div className="footer-bottom">
+  <p>
+    GSTIN No: <strong>09AFTPC9884J1ZH</strong> <br />
+    UDYAM Reg No: <strong>UDYAM-UP-29-0069667</strong>
+  </p>
+</div>
+
       </div>
 
       <div className="footer-bottom">

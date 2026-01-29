@@ -15,6 +15,7 @@ import v6 from "../../assets/videos/work6.mp4";
 import v7 from "../../assets/videos/work7.mp4";
 import v8 from "../../assets/videos/work8.mp4";
 import v9 from "../../assets/videos/work9.mp4";
+import v10 from "../../assets/videos/work10.mp4";
 
 // 🔹 images
 import i1 from "../../assets/images/work1.jpg";
@@ -44,6 +45,7 @@ const slides = [
   { type: "video", sources: [{ src: v7, type: "video/mp4" }] },
   { type: "video", sources: [{ src: v8, type: "video/mp4" }] },
   { type: "video", sources: [{ src: v9, type: "video/mp4" }] },
+  { type: "video", sources: [{ src: v10, type: "video/mp4" }] },
 
   { src: i1 }, { src: i2 }, { src: i3 }, { src: i4 },
   { src: i5 }, { src: i6 }, { src: i7 }, { src: i8 },
