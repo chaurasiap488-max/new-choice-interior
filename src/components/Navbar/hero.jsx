@@ -3,14 +3,35 @@ import "./Hero.css";
 
 const Hero = () => {
   return (
-    <section className="hero" id="home">
-      <div className="hero-overlay">
-        <h1>Designing Homes That Inspire</h1>
-        <p>Premium Interior Design Solutions for Modern Living</p>
+    <section className="hero">
+      <div className="hero-content fade-up">
+        <h1 className="fade-up delay-1">
+          Transform Your Space with Modern Interior Design
+        </h1>
 
-        <div className="hero-buttons">
-          <a href="#projects" className="btn-primary">View Projects</a>
-          <a href="#contact" className="btn-outline">Free Consultation</a>
+        <p className="fade-up delay-2">
+          We create beautiful, functional, and premium interiors for homes and
+          businesses.
+        </p>
+
+        <div className="hero-buttons fade-up delay-3">
+          <button 
+            className="primary-btn"
+            onClick={() =>
+              document.getElementById("services").scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            Get Started
+          </button>
+
+          <button 
+            className="secondary-btn"
+            onClick={() =>
+              document.getElementById("projects").scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            View Projects
+          </button>
         </div>
       </div>
     </section>

@@ -29,6 +29,7 @@ const About = () => {
           <ul>
           <li><strong>GSTIN Number:</strong> 09AFTPC9884J1ZH</li>
           <li><strong>UDYAM Registration:</strong> UDYAM-UP-29-0069667</li>
+          <li><strong>Deployed by Preeti chaursia & Tanisha pradhan & Namrata singh</strong> </li>
           </ul>
 
         </div>
